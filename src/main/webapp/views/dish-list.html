@@ -8,12 +8,10 @@
 <body>
 <h2>Danh sách thực đơn</h2>
 
-<!-- Kiểm tra rỗng -->
 <div th:if="${dishes == null or #lists.isEmpty(dishes)}">
     <p>Hiện tại nhà hàng đang cập nhật thực đơn, vui lòng quay lại sau</p>
 </div>
 
-<!-- Có dữ liệu -->
 <table border="1" th:unless="${dishes == null or #lists.isEmpty(dishes)}">
     <tr>
         <th>ID</th>
@@ -27,7 +25,7 @@
         <td th:text="${dish.name}"></td>
         <td th:text="${dish.price}"></td>
 
-        <!-- xử lý trạng thái -->
+
         <td th:if="${dish.available}" th:text="'Còn hàng'"></td>
 
         <td th:unless="${dish.available}"
