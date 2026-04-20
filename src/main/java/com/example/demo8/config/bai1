@@ -1,0 +1,30 @@
+# Fix lỗi cấu hình Thymeleaf trong dự án JSP
+
+##  Nguyên nhân lỗi
+Lập trình viên đã cấu hình Thymeleaf nhưng vẫn giữ cấu hình của JSP:
+
+- Sai thư mục: /WEB-INF/views
+- Sai định dạng: .jsp
+
+Điều này khiến Thymeleaf không tìm thấy file view hoặc gây lỗi 500.
+
+##  Cách sửa
+
+### 1. Đổi thư mục template
+Từ:
+    /WEB-INF/views
+Thành:
+    /WEB-INF/templates/
+
+### 2. Đổi định dạng file
+Từ:
+    .jsp
+Thành:
+    .html
+
+### 3. Bổ sung cấu hình cần thiết
+- TemplateMode = HTML
+- Cacheable = false (dễ debug)
+
+##  Kết quả
+Hệ thống nhận diện đúng file .html trong thư mục templates và render bằng Thymeleaf.

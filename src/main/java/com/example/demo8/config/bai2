@@ -1,0 +1,45 @@
+# BÀI 2 - DANH SÁCH MÓN ĂN ĐỘNG (Thymeleaf)
+
+## 1. Cấu trúc đối tượng Dish
+
+Dish gồm các thuộc tính:
+- id: int → mã món ăn
+- name: String → tên món
+- price: double → giá tiền
+- isAvailable: boolean → trạng thái còn hàng hay hết hàng
+
+---
+
+## 2. Luồng Input → Output
+
+[Controller]
+    ↓ (tạo List<Dish>)
+[Model]
+    ↓ (addAttribute("dishes", list))
+[View - dish-list.html]
+    ↓ (th:each lặp danh sách)
+Hiển thị ra bảng HTML
+
+---
+
+## 3. Xử lý logic hiển thị
+
+- Nếu isAvailable = true → hiển thị "Còn hàng" (màu bình thường)
+- Nếu isAvailable = false → hiển thị "Hết hàng" (màu đỏ)
+
+---
+
+## 4. Xử lý dữ liệu rỗng
+
+Nếu:
+- dishes == null
+- hoặc dishes.isEmpty()
+
+→ Hiển thị:
+"Hiện tại nhà hàng đang cập nhật thực đơn, vui lòng quay lại sau"
+
+---
+
+## 5. URL truy cập
+
+http://localhost:8080/demo8_war_exploded/bai2/dishes

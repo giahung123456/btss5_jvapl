@@ -1,0 +1,29 @@
+# So sánh 2 cách xây dựng giao diện
+
+
+
+## Kết luận
+→ Nên dùng cách (B) Layout Dialect vì đảm bảo nguyên tắc DRY (Don't Repeat Yourself)
+
+
+## Vì sao phải đăng ký LayoutDialect?
+
+Thymeleaf mặc định chỉ hỗ trợ Standard Dialect (th:...)
+
+Các thuộc tính:
+- layout:decorate
+- layout:fragment
+
+→ KHÔNG thuộc Thymeleaf core
+
+→ mà thuộc thư viện mở rộng: Layout Dialect
+
+Vì vậy:
+→ nếu không đăng ký LayoutDialect
+
+→ sẽ bị lỗi:
+"Unknown attribute layout:decorate"
+
+## Kết luận
+
+Layout Dialect là plugin mở rộng → cần add vào SpringTemplateEngine để Thymeleaf hiểu và xử lý.

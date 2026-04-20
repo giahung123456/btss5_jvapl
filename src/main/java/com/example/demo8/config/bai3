@@ -1,0 +1,39 @@
+# BÀI 3 - CẬP NHẬT THÔNG TIN MÓN ĂN
+
+## 1. Data Flow (Luồng dữ liệu)
+
+[Bước 1] Người dùng ở trang danh sách (dish-list.html)
+    ↓ click "Chỉnh sửa"
+    ↓ URL: /bai3/edit/{id}
+
+[Bước 2] Controller nhận request
+    ↓ @PathVariable id
+
+[Bước 3] Gọi Service
+    ↓ tìm Dish theo id
+
+[Bước 4]
+    - Nếu tìm thấy:
+        → addAttribute("dish", object)
+        → trả về view edit-dish.html
+
+    - Nếu KHÔNG tìm thấy:
+        → addAttribute("error", "Không tìm thấy món ăn yêu cầu!")
+        → redirect về /bai2/dishes
+
+[Bước 5] View edit-dish.html
+    ↓ th:object="${dish}"
+    ↓ th:field="*{...}" để binding dữ liệu
+
+---
+
+## 2. Biểu thức Thymeleaf sử dụng
+
+- th:object → gắn object vào form
+- th:field → binding dữ liệu vào input
+- @{...} → tạo URL động
+- |...| → nối chuỗi URL có biến
+
+Ví dụ:
+@{/bai3/edit/{id}(id=${dish.id})}
+http://localhost:8080/demo8_war_exploded/bai3/edit/10

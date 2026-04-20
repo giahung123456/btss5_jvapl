@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Document</title>
+</head>
+<body>
+<h2>Danh sách thực đơn</h2>
+
+<!-- Kiểm tra rỗng -->
+<div th:if="${dishes == null or #lists.isEmpty(dishes)}">
+    <p>Hiện tại nhà hàng đang cập nhật thực đơn, vui lòng quay lại sau</p>
+</div>
+
+<!-- Có dữ liệu -->
+<table border="1" th:unless="${dishes == null or #lists.isEmpty(dishes)}">
+    <tr>
+        <th>ID</th>
+        <th>Tên món</th>
+        <th>Giá</th>
+        <th>Trạng thái</th>
+    </tr>
+
+    <tr th:each="dish : ${dishes}">
+        <td th:text="${dish.id}"></td>
+        <td th:text="${dish.name}"></td>
+        <td th:text="${dish.price}"></td>
+
+        <!-- xử lý trạng thái -->
+        <td th:if="${dish.available}" th:text="'Còn hàng'"></td>
+
+        <td th:unless="${dish.available}"
+            th:text="'Hết hàng'"
+            style="color:red;">
+        </td>
+        <td>
+            <a th:href="@{/bai3/edit/{id}(id=${dish.id})}">
+                Chỉnh sửa
+            </a>
+        </td>
+    </tr>
+
+</table>
+
+
+</body>
+</html>
